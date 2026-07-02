@@ -123,6 +123,29 @@ window.addEventListener('load', () => {
     }
 });
 
+function aggiornaStats() {
+    const total = tasksCache.length;
+    const completate = tasksCache.filter(t => t.completato == 1).length;
+    
+    const oggi = new Date();
+    oggi.setHours(0, 0, 0, 0);
+    const scadonoOggi = tasksCache.filter(t => {
+        if (!t.scadenza) return false;
+        const scadenza = new Date(t.scadenza);
+        scadenza.setHours(0, 0, 0, 0);
+        return scadenza.getTime() === oggi.getTime();
+    }).length;
+
+    document.getElementById('stats-total').textContent = total;
+    document.getElementById('stats-completed').textContent = completate;
+    document.getElementById('stats-today').textContent = scadonoOggi;
+}
+
+function navigaA(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+}
 // ── TASK ──────────────────────────────────────────
 
 async function caricaTasks() {
@@ -496,6 +519,8 @@ async function caricaCondivise() {
         `;
         lista.appendChild(card);
     });
+
+    document.getElementById('stats-shared').textContent = tasks.length;
 }
 
 function selezionaTuttoCondivise() {
@@ -617,6 +642,7 @@ function applicaFiltri() {
     });
 
     renderTasks(tasks);
+    aggiornaStats();
 }
 
 function resetFiltri() {

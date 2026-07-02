@@ -70,10 +70,10 @@
                     <span class="brand-name">TASK</span>
                 </div>
                 <nav class="sidebar-nav">
-                    <button class="nav-item active"><span>Dashboard</span></button>
-                    <button class="nav-item"><span>Le mie task</span></button>
-                    <button class="nav-item"><span>Condivise</span></button>
-                    <button class="nav-item"><span>Categorie</span></button>
+                    <button class="nav-item active" onclick="navigaA('dashboard-top')"><span>Dashboard</span></button>
+                    <button class="nav-item " onclick="navigaA('lista-tasks')"><span>Le mie task</span></button>
+                    <button class="nav-item " onclick="navigaA('lista-condivise')"><span>Condivisioni</span></button>
+                    <button class="nav-item " onclick="navigaA('lista-categorie')"><span>Categorie</span></button>
                 </nav>
             </div>
             <div class="sidebar-bottom">
@@ -88,7 +88,7 @@
         <!-- MAIN -->
         <main class="dashboard-main">
 
-            <header class="dashboard-header">
+            <header class="dashboard-header" id="dashboard-top">
                 <div>
                     <span class="dashboard-label">DASHBOARD</span>
                     <h1 class="dashboard-title"> </h1>
@@ -110,7 +110,7 @@
                     <span id="stats-completed" class="stat-value">--</span>
                 </div>
                 <div class="stat-card">
-                    <span class="stat-title">Oggi</span>
+                    <span class="stat-title">In scadenza</span>
                     <span id="stats-today" class="stat-value">--</span>
                 </div>
                 <div class="stat-card">
